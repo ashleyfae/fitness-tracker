@@ -26,9 +26,10 @@ class WorkoutSessionControllerTest extends TestCase
 
         $response->assertOk()
             ->assertSee('id="plate-calculator-modal"', false)
-            ->assertViewHas('dumbbellLoadouts', function ($loadouts) {
-                return $loadouts['pair']->last() === ['kg' => 11.0, 'plates' => [2.5, 1.25, 0.5, 0.5]]
-                    && $loadouts['single']->firstWhere('kg', 12.5) === ['kg' => 12.5, 'plates' => [2.5, 2.5, 0.5]];
+            ->assertViewHas('plateLoadouts', function ($loadouts) {
+                return $loadouts->keys()->all() === ['dumbbell-single', 'dumbbell-pair', 'barbell']
+                    && $loadouts['dumbbell-pair']->last() === ['kg' => 11.0, 'plates' => [2.5, 1.25, 0.5, 0.5]]
+                    && $loadouts['barbell']->first() === ['kg' => 20.0, 'plates' => []];
             });
     }
 }

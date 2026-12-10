@@ -18,7 +18,40 @@
     flex-direction: column;
     gap: 1rem;
 
-    &--modes {
+    // Equipment tabs (Dumbbell | Barbell)
+    &--tabs {
+        border-bottom: 1px solid var(--color-input-border);
+        display: flex;
+
+        button {
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: var(--color-subtitle);
+            flex: 1;
+            margin-bottom: -1px;
+
+            &.is-active {
+                border-bottom-color: var(--color-context-info);
+                color: var(--color-title);
+                font-weight: 600;
+            }
+        }
+    }
+
+    &--options {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    // One DB | Two DBs
+    &--segmented {
         display: flex;
 
         button {
@@ -100,10 +133,14 @@
         min-width: 2.5rem;
         padding: 0 .375rem;
 
-        // Bigger plates are taller, so the stack reads at a glance
-        &--2-5 { background: var(--color-context-danger); height: 3rem; }
-        &--1-25 { background: var(--color-context-info); height: 2.25rem; }
-        &--0-5 { background: var(--color-grey-600); height: 1.75rem; }
+        background: var(--color-grey-600);
+
+        // Height is set inline (scaled by weight); colours follow the usual competition scheme
+        &--20, &--2 { background: #1d4ed8; }
+        &--10, &--1 { background: #15803d; }
+        &--2-5 { background: #b91c1c; }
+        &--15, &--1-5 { background: #eab308; color: #111; }
+        &--5, &--0-5 { background: #f3f4f6; color: #111; }
     }
 
     &--nav {

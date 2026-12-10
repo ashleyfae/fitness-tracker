@@ -3,12 +3,12 @@
 namespace App\DataTransferObjects;
 
 /**
- * A reachable dumbbell weight and the plates needed on each side to make it.
+ * A reachable weight and the plates needed on each side of the bar to make it.
  */
-readonly class DumbbellLoadout
+readonly class PlateLoadout
 {
     /**
-     * @param  float  $totalKg  Weight of one loaded dumbbell (handle + plates).
+     * @param  float  $totalKg  Weight of one loaded bar (bar + plates).
      * @param  float[]  $platesPerSide  Plates on each side, heaviest first.
      */
     public function __construct(

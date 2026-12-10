@@ -137,15 +137,22 @@
     <x-elements.modal id="plate-calculator-modal">
         <h3>Plate calculator</h3>
         <div class="plate-calc">
-            <div class="plate-calc--modes" role="group" aria-label="Dumbbells">
-                <button type="button" class="plate-calc--mode" data-mode="single">One DB</button>
-                <button type="button" class="plate-calc--mode" data-mode="pair">Two DBs</button>
+            <div class="plate-calc--tabs" role="tablist" aria-label="Equipment">
+                <button type="button" class="plate-calc--tab" role="tab" data-equipment="dumbbell">Dumbbell</button>
+                <button type="button" class="plate-calc--tab" role="tab" data-equipment="barbell">Barbell</button>
             </div>
 
-            <label class="plate-calc--total">
-                <input type="checkbox" id="plate-calc-total">
-                Logged as total of both
-            </label>
+            <div id="plate-calc-dumbbell-options" class="plate-calc--options">
+                <div class="plate-calc--segmented" role="group" aria-label="Number of dumbbells">
+                    <button type="button" class="plate-calc--mode" data-mode="single">One DB</button>
+                    <button type="button" class="plate-calc--mode" data-mode="pair">Two DBs</button>
+                </div>
+
+                <label class="plate-calc--total">
+                    <input type="checkbox" id="plate-calc-total">
+                    Logged as total of both
+                </label>
+            </div>
 
             <div class="plate-calc--weight">
                 <input type="number" id="plate-calc-weight" step="0.5" min="0" inputmode="decimal">
@@ -161,7 +168,7 @@
                 <button type="button" id="plate-calc-next"></button>
             </div>
         </div>
-        <script type="application/json" id="plate-calc-loadouts">@json($dumbbellLoadouts)</script>
+        <script type="application/json" id="plate-calc-loadouts">@json($plateLoadouts)</script>
     </x-elements.modal>
 
     {{-- Rest Timer Modal --}}

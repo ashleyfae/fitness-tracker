@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Actions\Dumbbells\CalculateDumbbellLoadouts;
+use App\Actions\Equipment\CalculatePlateLoadouts;
 use App\Actions\WorkoutSessions\CompleteExerciseGoals;
 use App\Actions\WorkoutSessions\PrepareWorkoutSessionData;
-use App\DataTransferObjects\DumbbellLoadout;
-use App\Enums\DumbbellMode;
+use App\DataTransferObjects\PlateLoadout;
+use App\Enums\LoadingMode;
 use App\Http\Requests\StoreWorkoutSessionRequest;
 use App\Models\WorkoutSession;
 use Illuminate\Http\Request;
@@ -84,19 +84,19 @@ class WorkoutSessionController extends Controller
     public function edit(
         WorkoutSession $workoutSession,
         PrepareWorkoutSessionData $prepareData,
-        CalculateDumbbellLoadouts $calculateLoadouts,
+        CalculatePlateLoadouts $calculateLoadouts,
     ) {
         $exercises = $prepareData->execute($workoutSession);
 
-        // Every reachable dumbbell weight, keyed by mode, for the plate calculator modal
-        $dumbbellLoadouts = collect(DumbbellMode::cases())->mapWithKeys(fn (DumbbellMode $mode) => [
-            $mode->value => $calculateLoadouts->fromConfig($mode)->map(fn (DumbbellLoadout $l) => $l->toArray()),
+        // Every reachable weight, keyed by loading mode, for the plate calculator modal
+        $plateLoadouts = collect(LoadingMode::cases())->mapWithKeys(fn (LoadingMode $mode) => [
+            $mode->value => $calculateLoadouts->fromConfig($mode)->map(fn (PlateLoadout $l) => $l->toArray()),
         ]);
 
         return view('workout-sessions.edit', [
             'workoutSession' => $workoutSession,
             'exercises' => $exercises,
-            'dumbbellLoadouts' => $dumbbellLoadouts,
+            'plateLoadouts' => $plateLoadouts,
         ]);
     }
 

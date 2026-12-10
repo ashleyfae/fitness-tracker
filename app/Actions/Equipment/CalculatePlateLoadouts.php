@@ -1,44 +1,44 @@
 <?php
 
-namespace App\Actions\Dumbbells;
+namespace App\Actions\Equipment;
 
-use App\DataTransferObjects\DumbbellLoadout;
-use App\Enums\DumbbellMode;
+use App\DataTransferObjects\PlateLoadout;
+use App\Enums\LoadingMode;
+use Generator;
 use Illuminate\Support\Collection;
 
-class CalculateDumbbellLoadouts
+class CalculatePlateLoadouts
 {
     /**
-     * Calculate every reachable weight using the dumbbell configured in config/equipment.php.
+     * Calculate every reachable weight using the equipment configured in config/equipment.php.
      *
-     * @return Collection<int, DumbbellLoadout>
+     * @return Collection<int, PlateLoadout>
      */
-    public function fromConfig(DumbbellMode $mode): Collection
+    public function fromConfig(LoadingMode $mode): Collection
     {
-        return $this->execute(
-            $mode,
-            (float) config('equipment.dumbbell.handle_kg'),
-            config('equipment.dumbbell.plates'),
-        );
+        $equipment = config('equipment.'.$mode->equipment());
+
+        return $this->execute($mode->sides(), (float) $equipment['bar_kg'], $equipment['plates']);
     }
 
     /**
-     * Calculate every reachable weight for one dumbbell, ordered lightest first.
+     * Calculate every reachable weight for one bar, ordered lightest first.
      * When several plate combinations make the same weight, the one using the
      * fewest plates wins (ties go to the combination with heavier plates).
      *
      * Weights are handled internally as integer grams to avoid float drift.
      *
+     * @param  int  $sides  Number of bar sides sharing the inventory (2 for one bar, 4 for a pair).
      * @param  array<int, array{kg: float, count: int}>  $plates  Full inventory, including spares.
-     * @return Collection<int, DumbbellLoadout>
+     * @return Collection<int, PlateLoadout>
      */
-    public function execute(DumbbellMode $mode, float $handleKg, array $plates): Collection
+    public function execute(int $sides, float $barKg, array $plates): Collection
     {
         // Plates available per side, heaviest first.
         $perSide = collect($plates)
             ->map(fn (array $plate) => [
                 'grams' => $this->toGrams($plate['kg']),
-                'max' => intdiv((int) $plate['count'], $mode->sides()),
+                'max' => intdiv((int) $plate['count'], $sides),
             ])
             ->filter(fn (array $plate) => $plate['max'] > 0)
             ->sortByDesc('grams')
@@ -58,11 +58,11 @@ class CalculateDumbbellLoadouts
 
         ksort($best);
 
-        $handleGrams = $this->toGrams($handleKg);
+        $barGrams = $this->toGrams($barKg);
 
         return collect($best)
-            ->map(fn (array $combination, int $sideGrams) => new DumbbellLoadout(
-                totalKg: ($handleGrams + 2 * $sideGrams) / 1000,
+            ->map(fn (array $combination, int $sideGrams) => new PlateLoadout(
+                totalKg: ($barGrams + 2 * $sideGrams) / 1000,
                 platesPerSide: array_map(fn (int $grams) => (float) ($grams / 1000), $combination),
             ))
             ->values();
@@ -72,9 +72,9 @@ class CalculateDumbbellLoadouts
      * Every possible set of plates for one side.
      *
      * @param  array<int, array{grams: int, max: int}>  $plates
-     * @return \Generator<int[]> plate weights in grams, heaviest first
+     * @return Generator<int[]> plate weights in grams, heaviest first
      */
-    private function combinations(array $plates, int $index = 0): \Generator
+    private function combinations(array $plates, int $index = 0): Generator
     {
         if ($index >= count($plates)) {
             yield [];
