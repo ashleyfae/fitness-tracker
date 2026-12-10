@@ -73,7 +73,7 @@
                                                value="{{ $set->weight_kg }}"
                                                step="0.5"
                                                placeholder="Weight (kg)">
-                                        <span>kg</span>
+                                        <span class="plate-calc-trigger" role="button" tabindex="0" aria-label="Open plate calculator">kg</span>
                                     </div>
                                     <div class="set--field-group">
                                         <input type="number"
@@ -93,7 +93,7 @@
                                                value="{{ $exerciseData->goal?->target_weight_kg ?? $previousSet?->weight_kg ?? '' }}"
                                                step="0.5"
                                                placeholder="Weight (kg)">
-                                        <span>kg</span>
+                                        <span class="plate-calc-trigger" role="button" tabindex="0" aria-label="Open plate calculator">kg</span>
                                     </div>
                                     <div class="set--field-group">
                                         <input type="number"
@@ -131,6 +131,37 @@
     <x-elements.modal id="exercise-description-modal">
         <h3 id="exercise-description-modal-name"></h3>
         <div id="exercise-description-modal-body"></div>
+    </x-elements.modal>
+
+    {{-- Plate Calculator Modal (opened by tapping "kg" next to a set's weight) --}}
+    <x-elements.modal id="plate-calculator-modal">
+        <h3>Plate calculator</h3>
+        <div class="plate-calc">
+            <div class="plate-calc--modes" role="group" aria-label="Dumbbells">
+                <button type="button" class="plate-calc--mode" data-mode="single">One DB</button>
+                <button type="button" class="plate-calc--mode" data-mode="pair">Two DBs</button>
+            </div>
+
+            <label class="plate-calc--total">
+                <input type="checkbox" id="plate-calc-total">
+                Logged as total of both
+            </label>
+
+            <div class="plate-calc--weight">
+                <input type="number" id="plate-calc-weight" step="0.5" min="0" inputmode="decimal">
+                <span id="plate-calc-weight-unit">kg</span>
+                <span id="plate-calc-total-hint" class="plate-calc--hint"></span>
+            </div>
+
+            <div id="plate-calc-result" class="plate-calc--result" aria-live="polite"></div>
+
+            <div class="plate-calc--nav">
+                <button type="button" id="plate-calc-prev"></button>
+                <button type="button" id="plate-calc-use" class="success">Use</button>
+                <button type="button" id="plate-calc-next"></button>
+            </div>
+        </div>
+        <script type="application/json" id="plate-calc-loadouts">@json($dumbbellLoadouts)</script>
     </x-elements.modal>
 
     {{-- Rest Timer Modal --}}
