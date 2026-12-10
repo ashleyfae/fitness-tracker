@@ -1,0 +1,160 @@
+// "kg" label next to a set's weight input: opens the plate calculator
+.plate-calc-trigger {
+    cursor: pointer;
+    position: relative;
+    text-decoration: underline dotted;
+    text-underline-offset: 3px;
+
+    // Enlarge the tap target without affecting layout
+    &::after {
+        content: '';
+        inset: -12px -4px;
+        position: absolute;
+    }
+}
+
+.plate-calc {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    // Equipment tabs (Dumbbell | Barbell)
+    &--tabs {
+        border-bottom: 1px solid var(--color-input-border);
+        display: flex;
+
+        button {
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            border-radius: 0;
+            color: var(--color-subtitle);
+            flex: 1;
+            margin-bottom: -1px;
+
+            &.is-active {
+                border-bottom-color: var(--color-context-info);
+                color: var(--color-title);
+                font-weight: 600;
+            }
+        }
+    }
+
+    &--options {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    // One DB | Two DBs
+    &--segmented {
+        display: flex;
+
+        button {
+            flex: 1;
+
+            &:first-child {
+                border-bottom-right-radius: 0;
+                border-top-right-radius: 0;
+            }
+
+            &:last-child {
+                border-bottom-left-radius: 0;
+                border-left: none;
+                border-top-left-radius: 0;
+            }
+
+            &.is-active {
+                --color-button: var(--color-context-info);
+                --color-button-border: var(--color-context-info);
+                --color-button-text: white;
+                font-weight: 600;
+            }
+        }
+    }
+
+    &--total {
+        align-items: center;
+        display: flex;
+        gap: .5rem;
+
+        &[hidden] {
+            display: none;
+        }
+    }
+
+    &--weight {
+        align-items: center;
+        display: flex;
+        gap: .5rem;
+
+        input {
+            font-size: 125%;
+            font-weight: bold;
+            width: 6rem;
+        }
+    }
+
+    &--hint {
+        color: var(--color-subtitle);
+    }
+
+    &--result {
+        min-height: 4.5rem; // avoid the buttons jumping as the result changes
+
+        &.is-unreachable {
+            color: var(--color-danger);
+        }
+    }
+
+    &--label {
+        color: var(--color-subtitle);
+        margin-bottom: .5rem;
+    }
+
+    &--plates {
+        align-items: center;
+        display: flex;
+        flex-wrap: wrap;
+        gap: .375rem;
+    }
+
+    .plate {
+        align-items: center;
+        border-radius: 4px;
+        color: white;
+        display: inline-flex;
+        font-weight: bold;
+        justify-content: center;
+        min-width: 2.5rem;
+        padding: 0 .375rem;
+
+        background: var(--color-grey-600);
+
+        // Height is set inline (scaled by weight); colours follow the usual competition scheme
+        &--20, &--2 { background: #1d4ed8; }
+        &--10, &--1 { background: #15803d; }
+        &--2-5 { background: #b91c1c; }
+        &--15, &--1-5 { background: #eab308; color: #111; }
+        &--5, &--0-5 { background: #f3f4f6; color: #111; }
+    }
+
+    &--nav {
+        display: flex;
+        gap: .5rem;
+
+        button {
+            flex: 1;
+            white-space: nowrap;
+
+            &:disabled {
+                cursor: default;
+                opacity: .4;
+            }
+        }
+    }
+}

@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Equipment\CalculatePlateLoadouts;
 use App\Actions\WorkoutSessions\CompleteExerciseGoals;
 use App\Actions\WorkoutSessions\PrepareWorkoutSessionData;
+use App\DataTransferObjects\PlateLoadout;
+use App\Enums\LoadingMode;
 use App\Http\Requests\StoreWorkoutSessionRequest;
 use App\Models\WorkoutSession;
 use Illuminate\Http\Request;
@@ -69,7 +72,7 @@ class WorkoutSessionController extends Controller
         ]);
 
         return view('workout-sessions.show', [
-            'session'        => $workoutSession,
+            'session' => $workoutSession,
             'completedGoals' => $workoutSession->completedGoals,
         ]);
     }
@@ -78,13 +81,22 @@ class WorkoutSessionController extends Controller
      * Show the form for editing the workout session.
      * This is the UI to be shown while a session is in-progress and exercises are being completed in real time.
      */
-    public function edit(WorkoutSession $workoutSession, PrepareWorkoutSessionData $prepareData)
-    {
+    public function edit(
+        WorkoutSession $workoutSession,
+        PrepareWorkoutSessionData $prepareData,
+        CalculatePlateLoadouts $calculateLoadouts,
+    ) {
         $exercises = $prepareData->execute($workoutSession);
+
+        // Every reachable weight, keyed by loading mode, for the plate calculator modal
+        $plateLoadouts = collect(LoadingMode::cases())->mapWithKeys(fn (LoadingMode $mode) => [
+            $mode->value => $calculateLoadouts->fromConfig($mode)->map(fn (PlateLoadout $l) => $l->toArray()),
+        ]);
 
         return view('workout-sessions.edit', [
             'workoutSession' => $workoutSession,
             'exercises' => $exercises,
+            'plateLoadouts' => $plateLoadouts,
         ]);
     }
 

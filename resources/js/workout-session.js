@@ -1,5 +1,6 @@
 import { RestTimer } from './rest-timer.js';
 import { WakeLock } from './wake-lock.js';
+import { PlateCalculator } from './plate-calculator.js';
 
 /**
  * Workout Session AJAX Handler
@@ -10,6 +11,7 @@ class WorkoutSession {
         this.csrfToken = document.getElementById('workout-session').dataset.csrf;
         this.restTimer = new RestTimer();
         this.wakeLock = new WakeLock();
+        this.plateCalculator = new PlateCalculator();
         this.lastCompletedSetDiv = null; // Track last completed set for "next" calculation
         this.init();
     }
@@ -228,7 +230,7 @@ class WorkoutSession {
                        value="${setData.weight_kg}"
                        step="0.5"
                        placeholder="Weight (kg)">
-                <span>kg</span>
+                <span class="plate-calc-trigger" role="button" tabindex="0" aria-label="Open plate calculator">kg</span>
             </div>
             <div class="set--field-group">
                 <input type="number"
@@ -329,7 +331,7 @@ class WorkoutSession {
                                class="set-weight"
                                step="0.5"
                                placeholder="Weight (kg)">
-                        <span>kg</span>
+                        <span class="plate-calc-trigger" role="button" tabindex="0" aria-label="Open plate calculator">kg</span>
                     </div>
                     <div class="set--field-group">
                         <input type="number"
@@ -379,7 +381,7 @@ class WorkoutSession {
                     <div class="set--fields">
                         <div class="set--field-group">
                             <input type="number" class="set-weight" step="0.5" placeholder="Weight (kg)">
-                            <span>kg</span>
+                            <span class="plate-calc-trigger" role="button" tabindex="0" aria-label="Open plate calculator">kg</span>
                         </div>
                         <div class="set--field-group">
                             <input type="number" class="set-reps" placeholder="Reps">
